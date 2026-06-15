@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>report.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+}
+
+.container {
+	max-width: 800px;
+	width: 100%;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+	<div class="container">
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="web-application-security-report-owasp-juice-shop">Web Application Security Report: OWASP Juice Shop</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#web-application-security-report-owasp-juice-shop">Web Application Security Report: OWASP Juice Shop</a>
+<ul>
+<li><a href="#table-of-contents">Table of Contents</a></li>
+<li><a href="#executive-summary">Executive Summary</a>
+<ul>
+<li><a href="#approach">Approach</a></li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#tools">Tools</a></li>
+</ul>
+</li>
+<li><a href="#summary-of-findings">Summary of Findings</a></li>
+<li><a href="#remediation-summary">Remediation Summary</a></li>
+<li><a href="#technical-finding-details">Technical Finding Details</a>
+<ul>
+<li><a href="#1---directory-listing-exposure-in-ftp">1 - Directory Listing Exposure in '/ftp'</a></li>
+<li><a href="#2---sensitive-data-exposure-in-mainjs">2 - Sensitive Data Exposure in Main.js</a></li>
+<li><a href="#3---sql-injection-brute-force-in-user-login">3 - SQL Injection Brute Force in User Login</a></li>
+<li><a href="#4---sql-injection-in-product-search">4 - SQL Injection in Product Search</a></li>
+<li><a href="#5---weak-password-hashing-md5">5 - Weak Password Hashing (MD5)</a></li>
+<li><a href="#6---cross-site-request-forgery-csrf-in-change-password-functionality">6 - Cross-Site Request Forgery (CSRF) in Change Password Functionality</a></li>
+<li><a href="#7---dom-xss-in-product-search">7 - DOM XSS in Product Search</a></li>
+<li><a href="#8---broken-access-control-in-basket-functionality">8 - Broken Access Control in Basket Functionality</a></li>
+<li><a href="#9---improper-input-validation-in-basket-functionality">9 - Improper Input Validation in Basket Functionality</a></li>
+<li><a href="#10---improper-input-validation-in-file-upload-functionality">10 - Improper Input Validation in File Upload Functionality</a></li>
+<li><a href="#11---insecure-design-and-implementation-of-jwt">11 - Insecure Design and Implementation of JWT</a></li>
+</ul>
+</li>
+<li><a href="#author">Author</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="executive-summary">Executive Summary</h2>
+<h3 id="approach">Approach</h3>
+<p>The approach for this assessment involved systematically identifying vulnerabilities in the OWASP Juice Shop application. The assessment focused on understanding exploitation techniques, evaluating the severity of each vulnerability, and suggesting remediation strategies to mitigate. Each identified vulnerability was mapped to its corresponding <a href="https://cwe.mitre.org/">CWE (Common Weakness Enumeration)</a> and evaluated using the <a href="https://www.first.org/cvss/">Common Vulnerability Scoring System (CVSS)</a> calculator to provide a standardized severity rating.</p>
+<h3 id="scope">Scope</h3>
+<p>The scope of this security assessment covered the OWASP Juice Shop application, which is an intentionally insecure web application used for educational purposes.The following components were included in the assessment:</p>
+<ul>
+<li>Application endpoints</li>
+<li>User authentication mechanisms</li>
+<li>Data storage practices</li>
+<li>Input validation processes</li>
+<li>Access control measures</li>
+</ul>
+<h3 id="tools">Tools</h3>
+<ul>
+<li><a href="https://portswigger.net/burp">Burp Suite Community Edition</a></li>
+<li><a href="https://portswigger.net/bappstore/26aaa5ded2f74beea19e2ed8345a93dd">JWT Editor Burp Extension</a></li>
+<li><a href="https://sqlmap.org/">Sqlmap</a></li>
+<li><a href="https://crackstation.net/">CrackStation</a></li>
+<li><a href="https://hashcat.net/">Hashcat</a></li>
+<li><a href="https://jwt.io/">JWT.io</a></li>
+<li><a href="https://getfoxyproxy.org/">FoxyProxy</a></li>
+<li><a href="https://www.mozilla.org/">Firefox</a></li>
+<li><a href="https://www.docker.com/">Docker</a></li>
+<li><a href="https://www.kali.org/">Kali Linux</a></li>
+<li><a href="https://ubuntu.com/">Ubuntu</a></li>
+<li><a href="https://learn.microsoft.com/windows/wsl/">Windows Subsystem for Linux</a></li>
+</ul>
+<h2 id="summary-of-findings">Summary of Findings</h2>
+<table>
+<thead>
+<tr>
+<th>Finding #</th>
+<th>Severity Level</th>
+<th>Finding Name</th>
+<th>Severity Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>High</td>
+<td>Directory Listing Exposure in '/ftp'</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Medium</td>
+<td>Sensitive Data Exposure in Main.js</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Critical</td>
+<td>SQL Injection Brute Force in User Login</td>
+<td>10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Critical</td>
+<td>SQL Injection in Product Search</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Critical</td>
+<td>Weak Password Hashing (MD5)</td>
+<td>9.1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>High</td>
+<td>Cross-Site Request Forgery (CSRF) in Change Password</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Medium</td>
+<td>DOM XSS in Product Search</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>High</td>
+<td>Broken Access Control in Basket Functionality</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Medium</td>
+<td>Improper Input Validation in Basket Functionality</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>High</td>
+<td>Improper Input Validation in File Upload Functionality</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>11</td>
+<td>High</td>
+<td>Insecure Design and Implementation of JWT</td>
+<td>7.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="remediation-summary">Remediation Summary</h2>
+<p>As a result of this assessment, there are several opportunities to strengthen the security of the OWASP Juice Shop application. Remediation efforts are prioritized below, starting with those that will likely take the least amount of time and effort to complete. It is essential to ensure that all remediation steps and mitigating controls are carefully planned and tested to prevent any service disruptions or loss of data.</p>
+<p><strong>General Recommendations</strong></p>
+<ul>
+<li>Implement Proper Access Control: Ensure that all directories and files are properly secured and access is restricted to authorized users only.</li>
+<li>Use Secure Password Hashing Algorithms: Replace MD5 with a more secure hashing algorithm and implement salting and peppering techniques.</li>
+<li>Enforce Strong Input Validation: Validate and sanitize all user inputs to prevent SQL injection and XSS attacks.</li>
+<li>Implement Anti-CSRF Tokens: Ensure that all state-changing requests require a unique token that is verified on the server-side.</li>
+<li>Use Strong JWT Algorithms: Use stronger algorithms such as HS512 for token signing and ensure tokens have a short expiration time.</li>
+</ul>
+<p><strong>Short Term</strong></p>
+<ul>
+<li><a href="#1---directory-listing-exposure-in-ftp">Finding 1</a>: Disable Directory Listing on the affected web server.</li>
+<li><a href="#2---sensitive-data-exposure-in-mainjs">Finding 2</a>: Minimize information exposure in client-side code and use obfuscation where possible.</li>
+<li><a href="#5---weak-password-hashing-md5">Finding 5</a>: Replace MD5 with a more secure hashing algorithm. Additionally, implement salting and peppering techniques to enhance password security.</li>
+<li><a href="#6---cross-site-request-forgery-csrf-in-change-password-functionality">Finding 6</a>: Implement anti-CSRF tokens to validate the authenticity of requests. Ensure that all state-changing requests require a unique token that is verified on the server-side.</li>
+<li><a href="#10---improper-input-validation-in-file-upload-functionality">Finding 10</a>: Implement server-side validation to enforce file size and extension restrictions.</li>
+<li>Enforce a password change for all users because of the compromise.</li>
+</ul>
+<p><strong>Medium Term</strong></p>
+<ul>
+<li><a href="#3---sql-injection-brute-force-in-user-login">Finding 3</a>: Implement parameterized queries and use prepared statements.</li>
+<li><a href="#4---sql-injection-in-product-search">Finding 4</a>: Use parameterized queries, validate and sanitize inputs, and implement robust access controls.</li>
+<li><a href="#7---dom-xss-in-product-search">Finding 7</a>: Implement proper input validation and output encoding. Use security libraries and frameworks that handle these issues automatically.</li>
+<li><a href="#8---broken-access-control-in-basket-functionality">Finding 8</a>: Implement proper access control checks on both server-side and client-side. Validate user permissions for each action to ensure users can only access and modify their own resources.</li>
+<li><a href="#9---improper-input-validation-in-basket-functionality">Finding 9</a>: Implement proper input validation to ensure only positive quantities are allowed. Perform server-side checks to validate the quantity before processing transactions.</li>
+<li><a href="#11---insecure-design-and-implementation-of-jwt">Finding 11</a>: Avoid storing sensitive information directly in the JWT payload. Use stronger algorithms such as HS512 for token signing and ensure tokens have a short expiration time.</li>
+</ul>
+<p><strong>Long Term</strong></p>
+<ul>
+<li>Perform ongoing internal web vulnerability assessments and password audits.</li>
+<li>Perform periodic security assessments.</li>
+<li>Educate systems and network administrators and developers on security hardening best practices.</li>
+</ul>
+<h2 id="technical-finding-details">Technical Finding Details</h2>
+<h3 id="1---directory-listing-exposure-in-ftp">1 - Directory Listing Exposure in '/ftp'</h3>
+<p>Burp Suite was used to map the application's endpoints. By navigating through the site map, the <code>/ftp</code> directory was discovered, which allows directory listing. This exposes sensitive information about the application's internal structure and files</p>
+<p><img src="img/mapping-burp.png" alt="alt text"></p>
+<ul>
+<li>
+<p>By accessing the <code>/ftp</code> directory directly, files available for download can be seen.</p>
+<p><img src="img/mapping-ftp.png" alt="alt text"></p>
+</li>
+<li>
+<p>For example, the <code>acquisitions.md</code> file contains sensitive information about the company's acquisitions.</p>
+<p><img src="img/mapping-acquisitions.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/538.html">CWE-538: File and Directory Information Exposure</a></li>
+</ul>
+<p><strong>Severity</strong>: 7.5 (High) - Unauthorized access to sensitive company information.</p>
+<p><img src="img/mapping-ftp-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>: Implement proper access control and disable directory listing.</p>
+<h3 id="2---sensitive-data-exposure-in-mainjs">2 - Sensitive Data Exposure in Main.js</h3>
+<p>Inspecting <code>main.js</code> in the developer tools debugger with Pretty Print reveals critical internal information.</p>
+<p><img src="img/mapping-mainjs.png" alt="alt text"></p>
+<ul>
+<li>
+<p>For instance, searching for 'admin' exposes the administration panel, which may displays user information and customer feedback control.</p>
+<p><img src="img/mapping-admin-panel.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/922.html">CWE-922: Insecure Storage of Sensitive Information</a></li>
+</ul>
+<p><strong>Severity</strong>: 5.3 (Medium) - Exposure of internal endpoints and application logic.</p>
+<p><img src="img/mapping-mainjs-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>: Minimize information exposure in client-side code and use obfuscation where possible.</p>
+<h3 id="3---sql-injection-brute-force-in-user-login">3 - SQL Injection Brute Force in User Login</h3>
+<p>The login form is vulnerable to SQL injection. By entering <code>' OR 1=1 --</code> in the Email field and anything in the password field, the application logs in as the first user in the database (the admin user). By exploiting this vulnerability, the attacker can escalate privileges, gaining administrative access to the application and enabling multiple further attacks.</p>
+<p><img src="img/sqlinjection-admin-login.png" alt="alt text"></p>
+<ul>
+<li>
+<p>Using Burp Suite Intruder tool configured with a <a href="https://book.hacktricks.xyz/pentesting-web/login-bypass/sql-login-bypass">list</a> of SQL Injection payloads to automate and test the vulnerability in the login form.</p>
+<p><img src="img/sqlinjection-admin-bruteforce.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89: SQL Injection</a></li>
+</ul>
+<p><strong>Severity</strong>: 10 (Critical) - Potential to gain administrative access to the application.</p>
+<p><img src="img/sqlinjection-admin-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>: Implement parameterized queries and use prepared statements.</p>
+<h3 id="4---sql-injection-in-product-search">4 - SQL Injection in Product Search</h3>
+<p>The search field in the application is vulnerable to SQL injection. By using tools like Burp Suite and <a href="https://sqlmap.org/">sqlmap</a>, the entire database schema and data were collected. This included registered <a href="db/Cards.csv">credit cards</a> in plain text and all <a href="db/Users.csv">users</a> information, although passwords were encrypted.</p>
+<p><img src="img/sqlinjection2-endpointburp.png" alt="alt text"></p>
+<p><img src="img/sqlinjection2-sqlmap.png" alt="alt text"></p>
+<p><img src="img/sqlinjection2-tables.png" alt="alt text"></p>
+<p><img src="img/sqlinjection2-cards.png" alt="alt text"></p>
+<p><img src="img/sqlinjection2-users.png" alt="alt text"></p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89: SQL Injection</a></li>
+</ul>
+<p><strong>Severity</strong>: 9.8 (Critical) - Full database access and data exfiltration.</p>
+<p><img src="img/sqlinjection2-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>: Use parameterized queries, validate and sanitize inputs, and implement robust access controls.</p>
+<h3 id="5---weak-password-hashing-md5">5 - Weak Password Hashing (MD5)</h3>
+<p>By examining the user table, it was detected that the password hashes are stored using the MD5 hashing algorithm. Using a rainbow table attack via the online tool <a href="https://crackstation.net/">CrackStation</a>, 4 passwords were successfully decrypted. Further research and use of more comprehensive rainbow tables could potentially lead to the decryption of more passwords.</p>
+<p><img src="img/weakcrypto-rainbow.png" alt="alt text"></p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/328.html">CWE-328: Reversible One-Way Hash</a></li>
+</ul>
+<p><strong>Severity</strong>:  9.1 (Critical) - Unauthorized access to user and admin accounts through password decryption.</p>
+<p><img src="img/weakcrypto-score.png" alt="CVSS Score"></p>
+<p><strong>Remediation</strong>: Replace MD5 with a more secure hashing algorithm. Additionally, implement salting and peppering techniques to enhance password security.</p>
+<h3 id="6---cross-site-request-forgery-csrf-in-change-password-functionality">6 - Cross-Site Request Forgery (CSRF) in Change Password Functionality</h3>
+<p>The change password functionality is vulnerable to CSRF attacks. Using Burp Suite's Repeater tool, the password could be changed directly by altering the request. When the current password value was set incorrectly, it led to an error. However, by removing the current password value, the password change was successfully executed, allowing the attacker to change the password without knowing the actual current password.</p>
+<ul>
+<li>
+<p>The request with the correct current password successfully changes the password:</p>
+<p><img src="img/csrf-1.png" alt="alt text"></p>
+</li>
+<li>
+<p>The request with an incorrect current password leads to an error:❌</p>
+<p><img src="img/csrf-2.png" alt="alt text"></p>
+</li>
+<li>
+<p>The request without the current password value successfully changes the password: ✅</p>
+<p><img src="img/csrf-3.png" alt="alt text"></p>
+</li>
+</ul>
+<p>Obs.: The vulnerability did not work on an updated version of Firefox due to built-in browser protections, making it harder to reproduce the attack on a victim's computer. However, other methods, such as using Burp Suite, older browsers, or custom scripts, could still be used to exploit this vulnerability.</p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/352.html">CWE-352: Cross-Site Request Forgery (CSRF)</a></li>
+</ul>
+<p><strong>Severity</strong>: 8.0 (High) - Unauthorized actions performed on behalf of authenticated users.</p>
+<p><img src="img/csrf-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>: Implement anti-CSRF tokens to validate the authenticity of requests. Ensure that all state-changing requests require a unique token that is verified on the server-side.</p>
+<h3 id="7---dom-xss-in-product-search">7 - DOM XSS in Product Search</h3>
+<p>The product search functionality is vulnerable to DOM-based XSS. DOM-based XSS occurs when the attack payload is executed as part of the Document Object Model (DOM) on the client side, without any interaction with the server.</p>
+<p>By entering the payload in the browser´s search bar, the application executes the script in the context of the user's browser.</p>
+<p><strong>Payloads:</strong></p>
+<ol>
+<li>
+<p><strong>Basic Script Alert</strong> ❌</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="actionscript">alert(<span class="hljs-string">'XSS'</span>);</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</div></code></pre>
+<p>This payload did not work as the script was sanitized.</p>
+</li>
+<li>
+<p><strong>Image Tag with onerror Attribute</strong> ✅</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">x</span> <span class="hljs-attr">onerror</span>=<span class="hljs-string">alert(</span>'<span class="hljs-attr">XSS</span>')&gt;</span>
+</div></code></pre>
+<p>This payload triggered an alert box, demonstrating the presence of an XSS vulnerability.</p>
+<p><img src="img/xss-dom-alert.png" alt="alt text"></p>
+</li>
+<li>
+<p><strong>Simple Redirect Link</strong> ✅</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://cesar.school/"</span>&gt;</span>Clique<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</div></code></pre>
+<p>This payload created a link that, when clicked, redirected the user to another page.</p>
+<p><img src="img/xss-dom-redirect.png" alt="alt text"></p>
+</li>
+<li>
+<p><strong>Image Tag with onerror Redirect</strong> ✅</p>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">x</span> <span class="hljs-attr">onerror</span>=<span class="hljs-string">"window.location='https://cesar.school'"</span>&gt;</span>
+</div></code></pre>
+<p>This payload straight redirected the user upon triggering the onerror event.</p>
+</li>
+<li>
+<p><strong>Cookie Stealing</strong> ✅</p>
+<pre class="hljs"><code><div> <span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"javascript:alert(document.cookie)"</span>&gt;</span>
+</div></code></pre>
+<p>This payload triggered an alert showing the user's cookies.</p>
+<p><img src="img/xss-dom-cookie.png" alt="alt text"></p>
+</li>
+</ol>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')</a></li>
+</ul>
+<p><strong>Severity</strong>: 5.4 (Medium) - Potential to execute arbitrary JavaScript in the user's browser.</p>
+<p><img src="img/xss-dom-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>:
+Implement proper input validation and output encoding.
+Use security libraries and frameworks that handle these issues automatically.</p>
+<h3 id="8---broken-access-control-in-basket-functionality">8 - Broken Access Control in Basket Functionality</h3>
+<p>The basket functionality has broken access control vulnerabilities, allowing unauthorized actions on behalf of other users.</p>
+<p><strong>View other users baskets</strong></p>
+<p>By manipulating the request to view a basket, it was possible to access other users baskets. Using Burp Suite's Repeater tool, the HTTP header was modified to <code>/rest/basket/*</code>, with <code>*</code> being the user ID. This allowed viewing the contents of other users' baskets.</p>
+<ul>
+<li>
+<p>Original request:</p>
+<p><img src="img/broken-request-original.png" alt="alt text"></p>
+</li>
+<li>
+<p>Altered request:</p>
+<p><img src="img/broken-request-altered.png" alt="alt text"></p>
+</li>
+<li>
+<p>Reponse</p>
+<p>The response shows the basket of the user with ID 2:</p>
+<p><img src="img/broken-response.png" alt="alt text"></p>
+</li>
+</ul>
+<p>Jim's basket was accessed, revealing his items and personal information.</p>
+<p><img src="img/broken-site.png" alt="alt text"></p>
+<p><strong>Add items to other users baskets</strong></p>
+<p>It was possible to add items to other users baskets by manipulating the request to add an item. This involved intercepting the request and altering the BasketId parameter.</p>
+<ul>
+<li>
+<p>Original request:</p>
+<p>User <code>admin</code></p>
+<p>BasketId <code>1</code></p>
+<p>Product <code>Eggfruit Juice</code></p>
+<p>ProductId <code>3</code></p>
+<p><img src="img/broken-add-request-original.png" alt="alt text"></p>
+</li>
+</ul>
+<p>Trying to simply change the <code>BasketId</code> to <code>2</code> didn´t work, but adding a duplicated <code>BasketId</code> parameter with the value <code>2</code> worked.</p>
+<ul>
+<li>
+<p>Altered request:</p>
+<p>User <code>Jim</code></p>
+<p>BasketId <code>2</code></p>
+<p>Quantity <code>10</code></p>
+<p><img src="img/broken-add-request-altered.png" alt="alt text"></p>
+</li>
+<li>
+<p>Successful Response:</p>
+<p><img src="img/broken-add-response.png" alt="alt text"></p>
+</li>
+</ul>
+<p>Attempting to add more items to the basket on basket page using a <code>PUT</code> request or using Burp Suite's Repeater tool were unsuccessful. The vulnerability could only be exploited through the &quot;Add to Basket&quot; functionality on the main page by intercepting and modifying the request.</p>
+<p><img src="img/broken-add-site.png" alt="alt text"></p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/284.html">CWE-284: Improper Access Control</a></li>
+</ul>
+<p><strong>Severity</strong>: 8.1 (High) - Unauthorized actions performed on behalf of other users, including viewing and modifying basket contents.</p>
+<p><img src="img/broken-add-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>:
+Implement proper access control checks on both server-side and client-side.
+Validate user permissions for each action to ensure users can only access and modify their own resources.</p>
+<h3 id="9---improper-input-validation-in-basket-functionality">9 - Improper Input Validation in Basket Functionality</h3>
+<p>The basket functionality is vulnerable to improper input validation. By entering a negative quantity in the basket the application allows the user to proceed with the purchase, resulting in a negative total price.</p>
+<ul>
+<li>
+<p>Original request:</p>
+<p><img src="img/input-request-original.png" alt="alt text"></p>
+</li>
+<li>
+<p>Altered request:</p>
+<p>Quantity <code>-10</code></p>
+<p><img src="img/input-request-altered.png" alt="alt text"></p>
+</li>
+<li>
+<p>Successful Response:</p>
+<p><img src="img/input-response.png" alt="alt text"></p>
+</li>
+</ul>
+<p>The application allowed the purchase of a negative quantity of items, resulting in a negative total price.
+<img src="img/input-basket.png" alt="alt text"></p>
+<p>By checking out with a negative quantity using de digital wallet functionality, the user receives money instead of paying for the items.
+<img src="img/input-order.png" alt="alt text"></p>
+<p><img src="img/input-wallet.png" alt="alt text"></p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20: Improper Input Validation</a></li>
+</ul>
+<p><strong>Severity</strong>: 6.5 (Medium) - Financial loss due to negative transactions allowed.</p>
+<p><img src="img/input-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>:
+Implement proper input validation to ensure only positive quantities are allowed.
+Perform server-side checks to validate the quantity before processing transactions.</p>
+<h3 id="10---improper-input-validation-in-file-upload-functionality">10 - Improper Input Validation in File Upload Functionality</h3>
+<p>The file upload functionality in the complaint page is vulnerable to improper input validation. The front-end enforces a restriction on file size (maximum 100 KB) and allowed file extensions (<code>.pdf</code> and <code>.zip</code>). However, these restrictions can be bypassed by manipulating the file extension and size through intercepted requests.</p>
+<ul>
+<li>
+<p>The interface does not allow files over 100 KB or with extensions other than <code>.pdf</code> or <code>.zip</code>.</p>
+<p><img src="img/file-upload+100.png" alt="alt text"></p>
+<p><img src="img/file-upload-pdfziponly.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>Changing File Extension:</strong></p>
+<ul>
+<li>
+<p>Upload a bash script <code>payload-script.sh</code> by changing its extension to <code>payload-script.sh.zip</code>.</p>
+<p><img src="img/file-upload-script.png" alt="alt text"></p>
+<p><img src="img/file-upload-script-site.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>Manipulating Request with Burp Suite:</strong></p>
+<ul>
+<li>Intercept the upload request using Burp Suite.</li>
+<li>Modify the file extension back to <code>payload-script.sh</code> and insert additional data to bypass the 100 KB constraint.</li>
+</ul>
+<p>Original Request:</p>
+<p><img src="img/file-upload-request-original.png" alt="alt text"></p>
+<p>Altered Request:</p>
+<p><img src="img/file-upload-request-altered.png" alt="alt text"></p>
+<p>The upload is successfully processed, allowing the malicious file to be uploaded.</p>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20: Improper Input Validation</a></li>
+</ul>
+<p><strong>Severity</strong>: 9.8 (High) - Potential for arbitrary file uploads leading to remote code execution or further exploitation.</p>
+<p><img src="img/file-upload-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong>:
+Implement server-side validation to enforce file size and extension restrictions.</p>
+<h3 id="11---insecure-design-and-implementation-of-jwt">11 - Insecure Design and Implementation of JWT</h3>
+<p>The JSON Web Token (JWT) implementation in OWASP Juice Shop exhibits multiple security issues, including poor handling of tokens and potential exposure of sensitive information.</p>
+<ul>
+<li>
+<p>Intercepting the request to the <code>user login</code> endpoint reveals the JWT token in the response.</p>
+<p><img src="/img/jwt-setcookie.png" alt="alt text"></p>
+<p><img src="img/jwt-token.png" alt="alt text"></p>
+</li>
+<li>
+<p>Decoding the JWT token using <a href="https://jwt.io/">jwt.io</a> reveals the user's email address, role, and other sensitive information.</p>
+<p><img src="img/jwt-decoded-header.png" alt="alt text"><br>
+<img src="img/jwt-decoded-body.png" alt="alt text"><br>
+<img src="img/jwt-decoded-footer.png" alt="alt text"></p>
+</li>
+<li>
+<p>By removing the <code>&quot;alg&quot;</code> parameter on the header and the Signature with <a href="https://portswigger.net/bappstore/26aaa5ded2f74beea19e2ed8345a93dd">JWT Editor Burp Extension</a> and changing the <code>&quot;id&quot;</code> parameter to <code>2</code>, the token was successfully modified to impersonate another user.</p>
+<p><img src="img/jwt-request.png" alt="alt text"></p>
+</li>
+<li>
+<p>Original Response:</p>
+<p><img src="img/jwt-original-response.png" alt="alt text"></p>
+</li>
+<li>
+<p>Modified Response:<br>
+<img src="img/jwt-altered-response.png" alt="alt text"></p>
+</li>
+</ul>
+<p><strong>CWE ID</strong>:</p>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/315.html">CWE-315: Cleartext Storage of Sensitive Information in a Cookie</a></li>
+<li><a href="https://cwe.mitre.org/data/definitions/346.html">CWE-346: Origin Validation Error</a></li>
+</ul>
+<p><strong>Severity</strong>: 7.1 (High) - Sensitive information exposure and potential for token manipulation.
+<img src="img/jwt-score.png" alt="alt text"></p>
+<p><strong>Remediation</strong></p>
+<p>Avoid storing sensitive information directly in the JWT payload. Use stronger algorithms such as HS512 for token signing and ensure tokens have a short expiration time.</p>
+<h2 id="author">Author</h2>
+<p><strong>Report by</strong>: Pedro Coelho<br>
+<strong>Cesar School</strong><br>
+<strong>Specialization in Cybersecurity</strong><br>
+<strong>Web Application Security Course</strong><br>
+<strong>Instructor</strong>: Petronio Lopes</p>
+</div>
+</body>
+</html>
